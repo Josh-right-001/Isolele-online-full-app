@@ -29,9 +29,8 @@ export function trackEvent({ name, properties }: AnalyticsEvent) {
     eventQueue.push(event)
   }
 
-  // Send to PostHog if available on window
-  const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY
-  if (posthogKey && typeof window !== "undefined" && (window as Record<string, unknown>).posthog) {
+  // Send to PostHog if available on window (loaded via script tag)
+  if (typeof window !== "undefined" && (window as Record<string, unknown>).posthog) {
     const ph = (window as Record<string, unknown>).posthog as { capture: (name: string, props?: Record<string, string | number | boolean>) => void }
     ph.capture(name, properties)
   }

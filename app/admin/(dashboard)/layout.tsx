@@ -49,6 +49,13 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           fullName: authUser.user_metadata?.full_name || "Admin",
           role: authUser.user_metadata?.role || "admin",
         })
+      } else {
+        // Bypass mode - no auth user but middleware allowed access
+        setUser({
+          email: "admin@isolele.com",
+          fullName: "Admin Isolele",
+          role: "super_admin",
+        })
       }
     }
     getUser()

@@ -14,7 +14,7 @@ const articles = [
     category: "HISTOIRE DEVOILEE",
     categoryColor: "#D4AF37",
     title: "La tribu perdue derriere Wakanda etait reelle : Rencontrez les Makanda du Congo",
-    excerpt: "Une nouvelle vague d'historiens et de leaders culturels met en lumiere Makanda - un empire congolais autrefois cache qui detiendrait le veritable heritage derriere le mythe de Wakanda.",
+    excerpt: "Une nouvelle vague d'historiens et de leaders culturels met en lumiere Makanda, un empire congolais autrefois cache qui detiendrait le veritable heritage derriere le mythe de Wakanda.",
     readTime: "5 min",
     date: "Mars 2025",
     image: "/images/news/makanda.jpg",

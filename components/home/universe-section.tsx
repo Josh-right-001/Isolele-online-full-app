@@ -79,8 +79,8 @@ export function UniverseSection() {
             className="text-base sm:text-lg leading-relaxed max-w-3xl mx-auto"
             style={{ color: currentTheme.colors.textSecondary }}
           >
-            Isolele est un univers visionnaire ne pour restaurer l'ame du storytelling africain - 
-            un empire mythologique ou les Superheros sont choisis par le destin, les royaumes jamais 
+            Isolele est un univers visionnaire ne pour restaurer l'ame du storytelling africain, 
+            un empire mythologique ou les super-heros sont choisis par le destin, les royaumes jamais 
             oublies, et le pouvoir ancestral est vivant dans chaque page, chaque prophetie, chaque bataille.
           </motion.p>
         </div>

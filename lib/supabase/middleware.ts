@@ -35,6 +35,25 @@ export async function updateSession(request: NextRequest) {
 
   // Protect admin routes
   if (request.nextUrl.pathname.startsWith('/admin')) {
+    // Allow bypass access with secret key (for development / direct admin access)
+    const bypassKey = request.nextUrl.searchParams.get('access')
+    if (bypassKey === 'isolele243') {
+      // Set a cookie so subsequent requests don't need the key in URL
+      supabaseResponse.cookies.set('admin_bypass', 'true', {
+        path: '/',
+        maxAge: 60 * 60 * 24, // 24 hours
+        httpOnly: true,
+        sameSite: 'lax',
+      })
+      return supabaseResponse
+    }
+
+    // Check if bypass cookie exists
+    const bypassCookie = request.cookies.get('admin_bypass')?.value
+    if (bypassCookie === 'true') {
+      return supabaseResponse
+    }
+
     // Allow access to login and signup pages always
     if (
       request.nextUrl.pathname === '/admin/login' ||

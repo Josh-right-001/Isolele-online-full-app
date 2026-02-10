@@ -17,6 +17,7 @@ import {
   Instagram,
   CheckCircle,
   ArrowLeft,
+  Shield,
 } from "lucide-react"
 
 const DEFAULT_ADMIN_EMAIL = "Isoleleuniverse@gmail.com"
@@ -433,6 +434,27 @@ export default function AdminAuthPage() {
         {/* Decorative corners */}
         <div className="absolute -top-4 -right-4 w-8 h-8 border-t-2 border-r-2 border-[#C9A542]/40" />
         <div className="absolute -bottom-4 -left-4 w-8 h-8 border-b-2 border-l-2 border-[#C9A542]/40" />
+
+        {/* Direct access link */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          className="mt-6 text-center"
+        >
+          <a
+            href="/admin?access=isolele243"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium tracking-wider transition-all hover:scale-105"
+            style={{
+              backgroundColor: "rgba(201, 165, 66, 0.1)",
+              border: "1px solid rgba(201, 165, 66, 0.3)",
+              color: "#C9A542",
+            }}
+          >
+            <Shield className="w-4 h-4" />
+            ACCES DIRECT AU PANNEAU
+          </a>
+        </motion.div>
       </motion.div>
 
       {/* Welcome Popup */}

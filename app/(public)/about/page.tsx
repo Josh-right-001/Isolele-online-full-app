@@ -48,7 +48,7 @@ const pillars = [
     icon: Heart,
     title: {
       en: "A Legacy Engine",
-      fr: "Un Moteur de Legacie"
+      fr: "Un Moteur d'Heritage"
     },
     description: {
       en: "Every child who reads Isolele will discover superheroes who look like them, speak their language, protect their land and honor their ancestors. This is for the next generation of kings, queens, warriors, inventors and storytellers.",
@@ -301,7 +301,7 @@ export default function AboutPage() {
               </h3>
               <p className="text-lg leading-relaxed max-w-4xl mx-auto mb-8" style={{ color: 'var(--isolele-text-secondary)' }}>
                 {lang === 'fr'
-                  ? "Le Congo n'est pas un decor dans ce travail. C'est la fondation. En tant que l'une des plus anciennes regions de civilisation humaine au monde, le Congo a longtemps ete un centre de systemes spirituels, d'equilibre ecologique et d'organisation sociale avancee. Ses forets regulentent le climat de la planete. Ses mineraux alimentent la technologie moderne. Sa culture et ses histoires ont influence le monde pendant des siecles."
+                  ? "Le Congo n'est pas un decor dans ce travail. C'est la fondation. En tant que l'une des plus anciennes regions de civilisation humaine au monde, le Congo a longtemps ete un centre de systemes spirituels, d'equilibre ecologique et d'organisation sociale avancee. Ses forets regulent le climat de la planete. Ses mineraux alimentent la technologie moderne. Sa culture et ses histoires ont influence le monde pendant des siecles."
                   : "Congo is not a backdrop in this work. It is the foundation. As one of the world's oldest regions of human civilization, Congo has long been a center of spiritual systems, ecological balance, and advanced social organization. Its forests regulate the planet's climate. Its minerals power modern technology. Its culture and stories have influenced the world for centuries."
                 }
               </p>

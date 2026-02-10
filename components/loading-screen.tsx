@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import Image from "next/image"
 
 interface LoadingScreenProps {
   onComplete: () => void
@@ -12,7 +13,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const [isComplete, setIsComplete] = useState(false)
 
   useEffect(() => {
-    const duration = 3000
+    const duration = 3500
     const interval = 30
     const increment = 100 / (duration / interval)
 
@@ -33,7 +34,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     if (progress >= 100) {
       setTimeout(() => {
         setIsComplete(true)
-        setTimeout(onComplete, 500)
+        setTimeout(onComplete, 800)
       }, 1000)
     }
   }, [progress, onComplete])
@@ -43,91 +44,138 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       {!isComplete && (
         <motion.div
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
-          style={{ backgroundColor: "var(--isolele-bg, #0A0A0A)" }}
+          style={{ backgroundColor: "#0A0A0A" }}
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.8 }}
         >
-          {/* Animated Kongo pattern background */}
-          <div className="absolute inset-0 overflow-hidden opacity-20">
-            <motion.div
-              className="absolute inset-0"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 60, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-            >
-              {Array.from({ length: 12 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute left-1/2 top-1/2 h-[200%] w-px origin-center"
-                  style={{
-                    transform: `rotate(${i * 30}deg)`,
-                    background: `linear-gradient(to bottom, transparent, var(--isolele-accent, #D4AF37), transparent)`,
-                  }}
-                />
-              ))}
-            </motion.div>
-            {Array.from({ length: 6 }).map((_, i) => (
+          {/* Starfield universe background */}
+          <div className="absolute inset-0 overflow-hidden">
+            {/* Stars layer */}
+            {Array.from({ length: 60 }).map((_, i) => (
               <motion.div
-                key={`diamond-${i}`}
-                className="absolute h-32 w-32 rotate-45 border opacity-30"
+                key={`star-${i}`}
+                className="absolute rounded-full"
                 style={{
-                  borderColor: "var(--isolele-accent, #D4AF37)",
-                  left: `${20 + i * 15}%`,
-                  top: `${10 + i * 15}%`,
+                  width: `${1 + (i % 3)}px`,
+                  height: `${1 + (i % 3)}px`,
+                  backgroundColor: i % 5 === 0 ? "#D4AF37" : "#FFFFFF",
+                  left: `${(i * 17.3) % 100}%`,
+                  top: `${(i * 13.7) % 100}%`,
                 }}
                 animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [0.2, 0.4, 0.2],
+                  opacity: [0.2, 0.8, 0.2],
+                  scale: [1, 1.5, 1],
                 }}
                 transition={{
-                  duration: 3,
-                  delay: i * 0.3,
+                  duration: 2 + (i % 3),
+                  delay: (i * 0.1) % 2,
                   repeat: Number.POSITIVE_INFINITY,
+                  ease: "easeInOut",
                 }}
               />
             ))}
+
+            {/* Cosmic nebula glow */}
+            <motion.div
+              className="absolute w-[600px] h-[600px] rounded-full blur-[120px]"
+              style={{
+                background: "radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%)",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+              }}
+              animate={{
+                scale: [1, 1.3, 1],
+                opacity: [0.5, 0.8, 0.5],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+              }}
+            />
           </div>
 
-          {/* Logo container */}
+          {/* Main logo emerging from universe */}
           <motion.div
             className="relative z-10 flex flex-col items-center"
             animate={progress >= 100 ? { scale: [1, 1.05, 1] } : {}}
             transition={{ duration: 1, repeat: progress >= 100 ? 1 : 0 }}
           >
-            {/* Logo image with drawing effect */}
+            {/* Masks logo image with portal emergence effect */}
             <motion.div
-              className="relative mb-8"
-              initial={{ opacity: 0, scale: 0.8 }}
+              className="relative mb-6"
+              initial={{ opacity: 0, scale: 0.3 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              <motion.img
-                src="/images/isolele-logo.png"
-                alt="ISOLELE Logo"
-                className="h-48 w-auto object-contain"
-                initial={{ clipPath: "inset(100% 0 0 0)" }}
-                animate={{ clipPath: "inset(0% 0 0 0)" }}
-                transition={{ duration: 2, ease: "easeOut" }}
-              />
-              {/* Glow effect */}
+              {/* Outer golden ring glow */}
               <motion.div
-                className="absolute inset-0 blur-xl"
-                style={{ backgroundColor: "var(--isolele-accent, #D4AF37)" }}
-                animate={{ opacity: [0.2, 0.4, 0.2] }}
-                transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
+                className="absolute inset-0 rounded-full"
+                style={{
+                  boxShadow: "0 0 60px rgba(212,175,55,0.3), 0 0 120px rgba(212,175,55,0.1)",
+                }}
+                animate={{
+                  boxShadow: [
+                    "0 0 60px rgba(212,175,55,0.2), 0 0 120px rgba(212,175,55,0.05)",
+                    "0 0 80px rgba(212,175,55,0.4), 0 0 160px rgba(212,175,55,0.15)",
+                    "0 0 60px rgba(212,175,55,0.2), 0 0 120px rgba(212,175,55,0.05)",
+                  ],
+                }}
+                transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY }}
               />
+
+              {/* Slow rotation of the masks circle */}
+              <motion.div
+                animate={{ rotate: [0, 360] }}
+                transition={{ duration: 40, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+              >
+                <Image
+                  src="/images/isolele-masks-logo.png"
+                  alt="ISOLELE - African Mythology. Reawakened."
+                  width={320}
+                  height={320}
+                  className="w-56 h-56 sm:w-72 sm:h-72 object-contain drop-shadow-[0_0_30px_rgba(212,175,55,0.3)]"
+                  priority
+                />
+              </motion.div>
+
+              {/* Particle ring effect */}
+              {Array.from({ length: 8 }).map((_, i) => (
+                <motion.div
+                  key={`particle-${i}`}
+                  className="absolute w-1.5 h-1.5 rounded-full"
+                  style={{
+                    backgroundColor: "#D4AF37",
+                    top: "50%",
+                    left: "50%",
+                  }}
+                  animate={{
+                    x: [0, Math.cos((i * Math.PI * 2) / 8) * 160],
+                    y: [0, Math.sin((i * Math.PI * 2) / 8) * 160],
+                    opacity: [0, 1, 0],
+                    scale: [0, 1, 0],
+                  }}
+                  transition={{
+                    duration: 2.5,
+                    delay: 0.5 + i * 0.15,
+                    repeat: Number.POSITIVE_INFINITY,
+                    repeatDelay: 1,
+                  }}
+                />
+              ))}
             </motion.div>
 
             {/* Progress bar */}
-            <div className="relative h-1 w-64 overflow-hidden rounded-full bg-white/10">
+            <div className="relative h-0.5 w-48 sm:w-64 overflow-hidden rounded-full bg-white/10">
               <motion.div
                 className="absolute inset-y-0 left-0 rounded-full"
                 style={{
                   width: `${progress}%`,
-                  background: `linear-gradient(90deg, var(--isolele-accent, #D4AF37), var(--isolele-accent-secondary, #B3541E))`,
+                  background: "linear-gradient(90deg, #D4AF37, #B3541E)",
                 }}
               />
-              {/* Shine effect */}
               <motion.div
                 className="absolute inset-y-0 w-20 bg-gradient-to-r from-transparent via-white/40 to-transparent"
                 animate={{ x: [-80, 260] }}
@@ -137,12 +185,12 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
             {/* Loading text */}
             <motion.p
-              className="mt-4 font-mono text-sm tracking-widest"
-              style={{ color: "var(--isolele-text-secondary, #D3D3C7)" }}
-              animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY }}
+              className="mt-4 font-mono text-xs sm:text-sm tracking-[0.3em] text-center"
+              style={{ color: "#D3D3C7" }}
+              animate={{ opacity: [0.4, 1, 0.4] }}
+              transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
             >
-              {progress < 100 ? "A VISIONARY AFRICAN UNIVERSE" : "WELCOME TO ISOLELE"}
+              {progress < 100 ? "AFRICAN MYTHOLOGY. REAWAKENED." : "WELCOME TO ISOLELE"}
             </motion.p>
           </motion.div>
         </motion.div>

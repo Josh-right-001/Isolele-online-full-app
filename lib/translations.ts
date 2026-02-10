@@ -455,7 +455,7 @@ export const translations: Record<Language, TranslationKeys> = {
     about_pillar2_desc: "Des bandes dessinees aux romans, animations, jeux et mondes cinematographiques - Isolele construit une plateforme qui permet aux creatifs africains de raconter leurs propres legendes avec excellence, echelle et ame.",
     about_pillar3_title: "Une Renovation Culturelle",
     about_pillar3_desc: "Isolele fait partie d'une plus grande renaissance - un mouvement pour recuperer, celebrer et reimaginer l'identite royale, mythique et divine de l'Afrique.",
-    about_pillar4_title: "Un Moteur de Legacie",
+    about_pillar4_title: "Un Moteur d'Heritage",
     about_pillar4_desc: "Chaque enfant qui lit Isolele decouvrira des super-heros qui leur ressemblent, parlent leur langue, protegent leur terre et honorent leurs ancetres.",
     
     // Founder Page

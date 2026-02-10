@@ -21,7 +21,7 @@ const characters = [
     id: "kimoya",
     name: "KIMOYA",
     title: "La Kandake Renaissante",
-    description: "Heritiere des reines guerrieres, chasseuse d'ombres.",
+    description: "Heritiere des reines guerrieres, chasseuse d\u2019ombres.",
     image: "/images/characters/kimoya.jpg",
     color: "#B3541E",
   },

@@ -35,32 +35,12 @@ export async function updateSession(request: NextRequest) {
 
   // Protect admin routes
   if (request.nextUrl.pathname.startsWith('/admin')) {
-    // Allow bypass access with secret key (for development / direct admin access)
-    const bypassKey = request.nextUrl.searchParams.get('access')
-    if (bypassKey === 'isolele243') {
-      // Set a cookie so subsequent requests don't need the key in URL
-      supabaseResponse.cookies.set('admin_bypass', 'true', {
-        path: '/',
-        maxAge: 60 * 60 * 24, // 24 hours
-        httpOnly: true,
-        sameSite: 'lax',
-      })
-      return supabaseResponse
-    }
+    const adminSession = request.cookies.get('admin_session')?.value
 
-    // Check if bypass cookie exists
-    const bypassCookie = request.cookies.get('admin_bypass')?.value
-    if (bypassCookie === 'true') {
-      return supabaseResponse
-    }
-
-    // Allow access to login and signup pages always
-    if (
-      request.nextUrl.pathname === '/admin/login' ||
-      request.nextUrl.pathname === '/admin/signup'
-    ) {
-      // If user is already logged in, redirect to dashboard
-      if (user) {
+    // Allow access to login page always
+    if (request.nextUrl.pathname === '/admin/login') {
+      // If already authenticated, redirect to dashboard
+      if (adminSession === 'authenticated') {
         const url = request.nextUrl.clone()
         url.pathname = '/admin'
         return NextResponse.redirect(url)
@@ -68,35 +48,11 @@ export async function updateSession(request: NextRequest) {
       return supabaseResponse
     }
 
-    // For all other admin routes, just require authentication (logged in)
-    if (!user) {
+    // For all other admin routes, require the admin_session cookie
+    if (adminSession !== 'authenticated') {
       const url = request.nextUrl.clone()
       url.pathname = '/admin/login'
       return NextResponse.redirect(url)
-    }
-
-    // User is authenticated - ensure their profile exists
-    // This is non-blocking: if profile query fails, still allow access
-    try {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('id')
-        .eq('id', user.id)
-        .single()
-
-      if (!profile) {
-        // Auto-create profile for authenticated user
-        await supabase.from('profiles').upsert({
-          id: user.id,
-          email: user.email,
-          full_name: user.user_metadata?.full_name || 'Admin',
-          role: 'admin',
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        })
-      }
-    } catch {
-      // Profile check failed - still allow access since user is authenticated
     }
   }
 

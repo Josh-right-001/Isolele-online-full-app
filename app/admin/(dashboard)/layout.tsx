@@ -6,7 +6,6 @@ import Link from "next/link"
 import NextImage from "next/image"
 import { Suspense } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { createClient } from "@/lib/supabase/client"
 import { LayoutDashboard, FileText, Users, ShoppingBag, Settings, LogOut, Menu, X, Bell, Search, ChevronDown, BookOpen, BarChart3, Shield, ImageIcon } from "lucide-react"
 import { AIAssistant } from "@/components/admin/ai-assistant"
 import { SaveProvider } from "@/components/admin/save-progress"
@@ -36,33 +35,17 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
   const router = useRouter()
   const pathname = usePathname()
-  const supabase = createClient()
 
   useEffect(() => {
-    const getUser = async () => {
-      const {
-        data: { user: authUser },
-      } = await supabase.auth.getUser()
-      if (authUser) {
-        setUser({
-          email: authUser.email,
-          fullName: authUser.user_metadata?.full_name || "Admin",
-          role: authUser.user_metadata?.role || "admin",
-        })
-      } else {
-        // Bypass mode - no auth user but middleware allowed access
-        setUser({
-          email: "admin@isolele.com",
-          fullName: "Admin Isolele",
-          role: "super_admin",
-        })
-      }
-    }
-    getUser()
-  }, [supabase])
+    setUser({
+      email: "isoleleuniverse@gmail.com",
+      fullName: "Admin Isolele",
+      role: "super_admin",
+    })
+  }, [])
 
   const handleLogout = async () => {
-    await supabase.auth.signOut()
+    await fetch("/api/admin/logout", { method: "POST" })
     router.push("/admin/login")
   }
 
